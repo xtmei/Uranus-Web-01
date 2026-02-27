@@ -1,0 +1,107 @@
+/* Global styles - HOI-inspired military map application */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Courier New', 'Consolas', 'Monaco', monospace;
+  background: #0a0e14;
+  color: #b0b8c0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #12161e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a3040;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4050;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(100, 140, 200, 0.3);
+  color: #e0e8f0;
+}
+
+/* MapLibre overrides for military feel */
+.maplibregl-ctrl-group {
+  background: rgba(10, 14, 20, 0.9) !important;
+  border: 1px solid #2a3040 !important;
+  border-radius: 3px !important;
+}
+
+.maplibregl-ctrl-group button {
+  width: 28px !important;
+  height: 28px !important;
+  border-color: #1a2030 !important;
+}
+
+.maplibregl-ctrl-group button:not(:disabled):hover {
+  background-color: #1a2030 !important;
+}
+
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(0.7);
+}
+
+.maplibregl-ctrl-scale {
+  background: rgba(10, 14, 20, 0.8) !important;
+  border-color: #4a5060 !important;
+  color: #8090a0 !important;
+  font-family: 'Courier New', monospace !important;
+  font-size: 9px !important;
+}
+
+/* Paper texture overlay (subtle) */
+.map-area::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(100, 90, 80, 0.015) 2px,
+      rgba(100, 90, 80, 0.015) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(100, 90, 80, 0.01) 2px,
+      rgba(100, 90, 80, 0.01) 4px
+    );
+  mix-blend-mode: overlay;
+}

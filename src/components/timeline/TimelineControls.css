@@ -1,0 +1,168 @@
+.timeline-controls {
+  background: #12161e;
+  border-bottom: 1px solid #2a3040;
+  padding: 8px 12px;
+  font-family: 'Courier New', monospace;
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.timeline-date {
+  font-size: 16px;
+  font-weight: bold;
+  color: #d4c8a0;
+  letter-spacing: 0.5px;
+}
+
+.timeline-day-counter {
+  font-size: 11px;
+  color: #6a7080;
+}
+
+.timeline-weather {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #8090a0;
+  margin-bottom: 4px;
+  padding: 2px 0;
+}
+
+.weather-icon {
+  font-size: 14px;
+}
+
+.weather-temp {
+  color: #90c0ff;
+  font-weight: bold;
+}
+
+.weather-detail {
+  color: #607080;
+}
+
+.timeline-events {
+  margin-bottom: 6px;
+}
+
+.timeline-event {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  background: rgba(200, 160, 60, 0.12);
+  border-left: 2px solid #c8a03c;
+  border-radius: 0 3px 3px 0;
+  margin-bottom: 2px;
+}
+
+.event-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background: #c8a03c;
+  color: #000;
+  font-size: 10px;
+  font-weight: bold;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.event-title {
+  font-size: 11px;
+  color: #d4c8a0;
+  font-weight: bold;
+}
+
+.timeline-slider-row {
+  padding: 4px 0;
+}
+
+.timeline-slider {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #1e2430;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+.timeline-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #d4c8a0;
+  border: 2px solid #8a7a50;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.timeline-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: #d4c8a0;
+  border: 2px solid #8a7a50;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.timeline-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.timeline-btn {
+  background: #1e2430;
+  color: #a0a8b0;
+  border: 1px solid #2a3040;
+  border-radius: 3px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.timeline-btn:hover {
+  background: #2a3040;
+  color: #d0d8e0;
+  border-color: #3a4050;
+}
+
+.play-btn {
+  font-size: 13px;
+  padding: 3px 10px;
+  background: #1a2a18;
+  border-color: #2a4020;
+  color: #80c060;
+}
+
+.play-btn:hover {
+  background: #2a3a28;
+}
+
+.speed-buttons {
+  display: flex;
+  gap: 2px;
+  margin-left: 4px;
+  margin-right: auto;
+}
+
+.speed-btn.active {
+  background: #2a3a4a;
+  color: #90c0ff;
+  border-color: #3a5070;
+}

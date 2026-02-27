@@ -1,0 +1,266 @@
+/* Unit Table - HOI-style dense military table */
+
+.unit-table-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.unit-table-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: #12161e;
+  border-bottom: 1px solid #2a3040;
+  flex-shrink: 0;
+}
+
+.table-filter {
+  background: #1a2030;
+  color: #a0a8b0;
+  border: 1px solid #2a3040;
+  border-radius: 3px;
+  padding: 3px 6px;
+  font-size: 10px;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+}
+
+.table-filter:focus {
+  outline: none;
+  border-color: #3a5070;
+}
+
+.table-search {
+  flex: 1;
+  background: #1a2030;
+  color: #c0c8d0;
+  border: 1px solid #2a3040;
+  border-radius: 3px;
+  padding: 3px 8px;
+  font-size: 10px;
+  font-family: 'Courier New', monospace;
+}
+
+.table-search:focus {
+  outline: none;
+  border-color: #3a5070;
+}
+
+.table-search::placeholder {
+  color: #505868;
+}
+
+.unit-count {
+  font-size: 10px;
+  color: #506070;
+  white-space: nowrap;
+}
+
+.unit-table-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2a3040 #12161e;
+}
+
+.unit-table-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.unit-table-scroll::-webkit-scrollbar-track {
+  background: #12161e;
+}
+
+.unit-table-scroll::-webkit-scrollbar-thumb {
+  background: #2a3040;
+  border-radius: 3px;
+}
+
+.unit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  font-family: 'Courier New', monospace;
+  table-layout: fixed;
+}
+
+.unit-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.unit-table th {
+  background: #161a24;
+  color: #7080a0;
+  font-weight: bold;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 5px;
+  text-align: left;
+  border-bottom: 2px solid #2a3040;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+}
+
+.unit-table th:hover {
+  color: #a0b0d0;
+  background: #1a2030;
+}
+
+.th-emblem { width: 30px; }
+.th-side { width: 48px; }
+.th-name { width: 180px; }
+.th-type { width: 64px; }
+.th-parent { width: 140px; }
+.th-stat { width: 58px; text-align: center; }
+.th-status { width: 100px; }
+
+.unit-row {
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+
+.unit-row:nth-child(even) {
+  background: rgba(20, 24, 34, 0.3);
+}
+
+.unit-row:hover,
+.unit-row.hovered {
+  background: rgba(40, 50, 70, 0.5) !important;
+}
+
+.unit-row.selected {
+  background: rgba(50, 60, 90, 0.6) !important;
+  outline: 1px solid #3a5070;
+}
+
+.unit-row.side-axis:hover,
+.unit-row.side-axis.hovered {
+  background: rgba(60, 30, 30, 0.4) !important;
+}
+
+.unit-row.side-axis.selected {
+  background: rgba(70, 35, 35, 0.5) !important;
+  outline-color: #5a3030;
+}
+
+.unit-table td {
+  padding: 2px 5px;
+  border-bottom: 1px solid #1a2030;
+  color: #b0b8c0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.td-emblem {
+  padding: 1px 3px;
+  text-align: center;
+}
+
+.emblem-cell {
+  width: 22px;
+  height: 26px;
+  display: inline-block;
+}
+
+.emblem-cell svg {
+  width: 22px;
+  height: 26px;
+}
+
+.td-side {
+  font-weight: bold;
+  font-size: 9px;
+}
+
+.td-side.side-axis {
+  color: #c08080;
+}
+
+.td-side.side-soviet {
+  color: #8090c0;
+}
+
+.td-name {
+  position: relative;
+}
+
+.unit-name {
+  color: #d0d8e0;
+}
+
+.no-pos-badge {
+  display: inline-block;
+  margin-left: 4px;
+  width: 12px;
+  height: 12px;
+  line-height: 12px;
+  text-align: center;
+  background: #403010;
+  color: #f90;
+  font-size: 8px;
+  font-weight: bold;
+  border-radius: 2px;
+}
+
+.td-type {
+  color: #8090a0;
+  font-size: 9px;
+}
+
+.td-parent {
+  color: #607080;
+  font-size: 9px;
+}
+
+.td-stat {
+  padding: 2px 3px;
+}
+
+.td-status {
+  font-size: 9px;
+  color: #90a0b0;
+  font-style: italic;
+}
+
+/* Stat bars */
+.stat-bar {
+  position: relative;
+  height: 14px;
+  background: #161a24;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 2px;
+  opacity: 0.6;
+  transition: width 0.3s ease;
+}
+
+.stat-bar-text {
+  position: relative;
+  z-index: 1;
+  display: block;
+  text-align: center;
+  font-size: 9px;
+  line-height: 14px;
+  color: #d0d8e0;
+  font-weight: bold;
+}
