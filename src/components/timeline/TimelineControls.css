@@ -1,98 +1,117 @@
+/* ============================================================
+   Timeline Controls — Vintage radio-dial / telegraph style
+   ============================================================ */
+
 .timeline-controls {
-  background: #12161e;
-  border-bottom: 1px solid #2a3040;
-  padding: 8px 12px;
-  font-family: 'Courier New', monospace;
+  background: linear-gradient(180deg, var(--panel-surface), var(--panel-bg));
+  border-bottom: 1px solid var(--panel-border);
+  padding: 10px 14px;
+  font-family: 'Share Tech Mono', monospace;
 }
 
 .timeline-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .timeline-date {
-  font-size: 16px;
+  font-family: 'Special Elite', 'Courier New', monospace;
+  font-size: 18px;
   font-weight: bold;
-  color: #d4c8a0;
-  letter-spacing: 0.5px;
+  color: var(--brass);
+  letter-spacing: 1px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .timeline-day-counter {
-  font-size: 11px;
-  color: #6a7080;
+  font-size: 10px;
+  color: var(--ink-faded);
+  letter-spacing: 0.5px;
 }
 
+/* Weather readout — like an instrument gauge */
 .timeline-weather {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-size: 11px;
-  color: #8090a0;
-  margin-bottom: 4px;
-  padding: 2px 0;
+  color: var(--parchment-dark);
+  margin-bottom: 6px;
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(74, 64, 48, 0.5);
+  border-radius: 2px;
 }
 
 .weather-icon {
-  font-size: 14px;
+  font-size: 16px;
+  filter: sepia(0.5);
 }
 
 .weather-temp {
-  color: #90c0ff;
+  color: var(--parchment);
   font-weight: bold;
+  font-size: 13px;
 }
 
 .weather-detail {
-  color: #607080;
+  color: var(--ink-faded);
+  font-size: 10px;
 }
 
+/* Event telegraph */
 .timeline-events {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .timeline-event {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 6px;
-  background: rgba(200, 160, 60, 0.12);
-  border-left: 2px solid #c8a03c;
-  border-radius: 0 3px 3px 0;
-  margin-bottom: 2px;
+  gap: 8px;
+  padding: 4px 8px;
+  background: rgba(184, 152, 72, 0.08);
+  border-left: 3px solid var(--brass);
+  border-radius: 0 2px 2px 0;
+  margin-bottom: 3px;
 }
 
 .event-marker {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
-  background: #c8a03c;
-  color: #000;
-  font-size: 10px;
+  width: 18px;
+  height: 18px;
+  background: var(--brass);
+  color: var(--panel-bg);
+  font-size: 11px;
   font-weight: bold;
-  border-radius: 2px;
+  border-radius: 1px;
   flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .event-title {
-  font-size: 11px;
-  color: #d4c8a0;
-  font-weight: bold;
+  font-family: 'Special Elite', 'Courier New', monospace;
+  font-size: 12px;
+  color: var(--brass);
+  letter-spacing: 0.5px;
 }
 
+/* Slider — brass rail style */
 .timeline-slider-row {
-  padding: 4px 0;
+  padding: 6px 0;
 }
 
 .timeline-slider {
   width: 100%;
-  height: 6px;
+  height: 8px;
   -webkit-appearance: none;
   appearance: none;
-  background: #1e2430;
-  border-radius: 3px;
+  background: linear-gradient(180deg, #1a1810, #2a2418, #1a1810);
+  border: 1px solid var(--panel-border);
+  border-radius: 1px;
   outline: none;
   cursor: pointer;
 }
@@ -100,69 +119,81 @@
 .timeline-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 14px;
-  height: 14px;
-  background: #d4c8a0;
-  border: 2px solid #8a7a50;
+  width: 16px;
+  height: 20px;
+  background: linear-gradient(180deg, #d4b060, #8a7030);
+  border: 1px solid #6a5020;
   border-radius: 2px;
   cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
 .timeline-slider::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  background: #d4c8a0;
-  border: 2px solid #8a7a50;
+  width: 16px;
+  height: 20px;
+  background: linear-gradient(180deg, #d4b060, #8a7030);
+  border: 1px solid #6a5020;
   border-radius: 2px;
   cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
+/* Control buttons — bakelite radio knob style */
 .timeline-buttons {
   display: flex;
   align-items: center;
   gap: 4px;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 .timeline-btn {
-  background: #1e2430;
-  color: #a0a8b0;
-  border: 1px solid #2a3040;
-  border-radius: 3px;
-  padding: 3px 8px;
+  background: linear-gradient(180deg, #3a3020, #2a2418);
+  color: var(--parchment-dark);
+  border: 1px solid var(--panel-border);
+  border-radius: 2px;
+  padding: 4px 10px;
   font-size: 11px;
-  font-family: 'Courier New', monospace;
+  font-family: 'Share Tech Mono', monospace;
   cursor: pointer;
   transition: all 0.15s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.5px;
 }
 
 .timeline-btn:hover {
-  background: #2a3040;
-  color: #d0d8e0;
-  border-color: #3a4050;
+  background: linear-gradient(180deg, #4a4030, #3a3020);
+  color: var(--parchment);
+  border-color: var(--brass-dark);
+}
+
+.timeline-btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
 .play-btn {
-  font-size: 13px;
-  padding: 3px 10px;
-  background: #1a2a18;
-  border-color: #2a4020;
-  color: #80c060;
+  font-size: 14px;
+  padding: 4px 12px;
+  background: linear-gradient(180deg, #3a4020, #2a3018);
+  border-color: #4a5030;
+  color: #a0c060;
 }
 
 .play-btn:hover {
-  background: #2a3a28;
+  background: linear-gradient(180deg, #4a5030, #3a4020);
+  color: #c0e080;
 }
 
 .speed-buttons {
   display: flex;
   gap: 2px;
-  margin-left: 4px;
+  margin-left: 6px;
   margin-right: auto;
 }
 
 .speed-btn.active {
-  background: #2a3a4a;
-  color: #90c0ff;
-  border-color: #3a5070;
+  background: linear-gradient(180deg, #4a3820, #3a2818);
+  color: var(--brass);
+  border-color: var(--brass-dark);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
 }

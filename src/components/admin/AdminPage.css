@@ -1,8 +1,12 @@
+/* ============================================================
+   Admin Page — Vintage field-office filing cabinet style
+   ============================================================ */
+
 .admin-page {
   min-height: 100vh;
-  background: #0e1218;
-  color: #b0b8c0;
-  font-family: 'Courier New', monospace;
+  background: var(--panel-bg);
+  color: var(--parchment-dark);
+  font-family: 'Share Tech Mono', monospace;
 }
 
 .admin-header {
@@ -10,25 +14,27 @@
   justify-content: space-between;
   align-items: center;
   padding: 16px 24px;
-  background: #0a0e14;
-  border-bottom: 2px solid #2a3040;
+  background: linear-gradient(180deg, #342e20, #2a2418);
+  border-bottom: 2px solid var(--brass-dark);
 }
 
 .admin-header h1 {
+  font-family: 'Special Elite', 'Courier New', monospace;
   font-size: 18px;
-  color: #d4c8a0;
-  letter-spacing: 1px;
+  color: var(--brass);
+  letter-spacing: 2px;
   margin: 0;
 }
 
 .admin-back {
-  color: #6080a0;
+  color: var(--parchment-darker);
   text-decoration: none;
   font-size: 12px;
+  letter-spacing: 0.5px;
 }
 
 .admin-back:hover {
-  color: #90b0d0;
+  color: var(--brass);
 }
 
 .admin-body {
@@ -42,12 +48,12 @@
 }
 
 .import-section h2 {
-  font-size: 13px;
-  color: #8090a0;
+  font-size: 12px;
+  color: var(--brass-dark);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
   margin: 0 0 10px 0;
-  border-bottom: 1px solid #1a2030;
+  border-bottom: 1px solid var(--panel-border);
   padding-bottom: 4px;
 }
 
@@ -58,48 +64,51 @@
 }
 
 .import-type-btn {
-  background: #1a2030;
-  color: #8090a0;
-  border: 1px solid #2a3040;
-  border-radius: 4px;
+  background: linear-gradient(180deg, #3a3020, #2a2418);
+  color: var(--parchment-dark);
+  border: 1px solid var(--panel-border);
+  border-radius: 2px;
   padding: 8px 16px;
   font-size: 12px;
-  font-family: 'Courier New', monospace;
+  font-family: 'Share Tech Mono', monospace;
   cursor: pointer;
   transition: all 0.15s;
+  letter-spacing: 0.5px;
 }
 
 .import-type-btn:hover {
-  background: #2a3040;
-  color: #d0d8e0;
+  background: linear-gradient(180deg, #4a4030, #3a3020);
+  color: var(--parchment);
+  border-color: var(--brass-dark);
 }
 
 .import-type-btn.active {
-  background: #1a2a3a;
-  color: #90c0ff;
-  border-color: #3a5070;
+  background: linear-gradient(180deg, #4a3820, #3a2818);
+  color: var(--brass);
+  border-color: var(--brass-dark);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .file-input {
-  font-family: 'Courier New', monospace;
+  font-family: 'Share Tech Mono', monospace;
   font-size: 12px;
-  color: #a0a8b0;
+  color: var(--parchment-dark);
 }
 
 .validation-errors .validation-error {
-  color: #e06060;
+  color: var(--axis-red-light);
   font-size: 11px;
   padding: 3px 0;
 }
 
 .validation-warnings .validation-warning {
-  color: #d0a040;
+  color: #b88030;
   font-size: 11px;
   padding: 3px 0;
 }
 
 .validation-ok {
-  color: #60c060;
+  color: #6a9a50;
   font-size: 12px;
   font-weight: bold;
 }
@@ -108,8 +117,8 @@
   overflow-x: auto;
   max-height: 300px;
   overflow-y: auto;
-  border: 1px solid #2a3040;
-  border-radius: 4px;
+  border: 1px solid var(--panel-border);
+  border-radius: 2px;
 }
 
 .preview-table {
@@ -119,21 +128,22 @@
 }
 
 .preview-table th {
-  background: #161a24;
-  color: #7080a0;
+  background: var(--panel-surface);
+  color: var(--brass-dark);
   padding: 5px 8px;
   text-align: left;
-  border-bottom: 1px solid #2a3040;
+  border-bottom: 1px solid var(--panel-border);
   position: sticky;
   top: 0;
   font-size: 9px;
   text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .preview-table td {
   padding: 3px 8px;
-  border-bottom: 1px solid #1a2030;
-  color: #a0a8b0;
+  border-bottom: 1px solid rgba(74, 64, 48, 0.3);
+  color: var(--parchment-dark);
   max-width: 200px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -141,15 +151,15 @@
 }
 
 .preview-table tr:nth-child(even) {
-  background: rgba(20, 24, 34, 0.3);
+  background: rgba(52, 46, 32, 0.3);
 }
 
 .import-status {
   padding: 10px 14px;
-  background: #1a2a1a;
-  border: 1px solid #2a4a2a;
-  border-radius: 4px;
-  color: #80c080;
+  background: rgba(106, 154, 80, 0.1);
+  border: 1px solid rgba(106, 154, 80, 0.3);
+  border-radius: 2px;
+  color: #6a9a50;
   font-size: 12px;
   margin-bottom: 16px;
 }
@@ -159,20 +169,22 @@
 }
 
 .import-btn {
-  background: #1a3a2a;
-  color: #80c080;
-  border: 1px solid #2a5a3a;
-  border-radius: 4px;
+  background: linear-gradient(180deg, #3a4a28, #2a3a18);
+  color: #80a850;
+  border: 1px solid #4a5a30;
+  border-radius: 2px;
   padding: 10px 24px;
   font-size: 13px;
-  font-family: 'Courier New', monospace;
+  font-family: 'Share Tech Mono', monospace;
   font-weight: bold;
   cursor: pointer;
   transition: all 0.15s;
+  letter-spacing: 1px;
 }
 
 .import-btn:hover:not(:disabled) {
-  background: #2a4a3a;
+  background: linear-gradient(180deg, #4a5a38, #3a4a28);
+  color: #a0c870;
 }
 
 .import-btn:disabled {
@@ -181,16 +193,17 @@
 }
 
 .format-reference {
-  background: #12161e;
-  border: 1px solid #1a2030;
-  border-radius: 4px;
+  background: var(--panel-surface);
+  border: 1px solid var(--panel-border);
+  border-radius: 2px;
   padding: 12px 16px;
 }
 
 .format-reference h3 {
   font-size: 11px;
-  color: #8090a0;
+  color: var(--brass-dark);
   margin: 12px 0 4px 0;
+  letter-spacing: 0.5px;
 }
 
 .format-reference h3:first-child {
@@ -198,12 +211,12 @@
 }
 
 .format-reference pre {
-  background: #0a0e14;
-  border: 1px solid #1a2030;
-  border-radius: 3px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 2px;
   padding: 8px 12px;
   font-size: 10px;
-  color: #7090a0;
+  color: var(--parchment-darker);
   overflow-x: auto;
   margin: 0;
 }

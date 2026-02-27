@@ -1,4 +1,8 @@
-/* Global styles - HOI-inspired military map application */
+/* ============================================================
+   GLOBAL STYLES — Vintage Military / HOI-like War-Room Aesthetic
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Share+Tech+Mono&display=swap');
 
 *,
 *::before,
@@ -6,6 +10,27 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+:root {
+  /* Parchment palette */
+  --parchment-light: #e8dcc4;
+  --parchment: #d4c5a0;
+  --parchment-dark: #b8a878;
+  --parchment-darker: #8a7a58;
+  --ink: #2a2018;
+  --ink-light: #4a3828;
+  --ink-faded: #6a5a48;
+  --brass: #b89848;
+  --brass-dark: #8a7030;
+  --axis-red: #6a2020;
+  --axis-red-light: #8a4040;
+  --soviet-blue: #1a2a5a;
+  --soviet-blue-light: #3a4a7a;
+  --panel-bg: #2a2418;
+  --panel-surface: #342e20;
+  --panel-border: #4a4030;
+  --panel-highlight: #5a4a30;
 }
 
 html,
@@ -17,91 +42,154 @@ body,
 }
 
 body {
-  font-family: 'Courier New', 'Consolas', 'Monaco', monospace;
-  background: #0a0e14;
-  color: #b0b8c0;
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+  background: var(--panel-bg);
+  color: var(--parchment);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Scrollbar styling */
+/* Scrollbar: aged wood/leather feel */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #12161e;
+  background: var(--panel-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2a3040;
-  border-radius: 3px;
+  background: var(--panel-border);
+  border-radius: 4px;
+  border: 1px solid var(--panel-bg);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a4050;
+  background: var(--brass-dark);
 }
 
-/* Selection color */
 ::selection {
-  background: rgba(100, 140, 200, 0.3);
-  color: #e0e8f0;
+  background: rgba(184, 152, 72, 0.3);
+  color: var(--parchment-light);
 }
 
-/* MapLibre overrides for military feel */
+/* ============================================================
+   MapLibre control overrides — brass/leather theme
+   ============================================================ */
 .maplibregl-ctrl-group {
-  background: rgba(10, 14, 20, 0.9) !important;
-  border: 1px solid #2a3040 !important;
-  border-radius: 3px !important;
+  background: rgba(42, 36, 24, 0.92) !important;
+  border: 1px solid var(--panel-border) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
 }
 
 .maplibregl-ctrl-group button {
-  width: 28px !important;
-  height: 28px !important;
-  border-color: #1a2030 !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-color: var(--panel-border) !important;
 }
 
 .maplibregl-ctrl-group button:not(:disabled):hover {
-  background-color: #1a2030 !important;
+  background-color: var(--panel-highlight) !important;
 }
 
 .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
-  filter: invert(0.7);
+  filter: sepia(0.8) brightness(1.5);
 }
 
 .maplibregl-ctrl-scale {
-  background: rgba(10, 14, 20, 0.8) !important;
-  border-color: #4a5060 !important;
-  color: #8090a0 !important;
-  font-family: 'Courier New', monospace !important;
+  background: rgba(42, 36, 24, 0.85) !important;
+  border-color: var(--brass-dark) !important;
+  color: var(--parchment-dark) !important;
+  font-family: 'Share Tech Mono', monospace !important;
   font-size: 9px !important;
+  letter-spacing: 0.5px !important;
 }
 
-/* Paper texture overlay (subtle) */
-.map-area::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 5;
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(100, 90, 80, 0.015) 2px,
-      rgba(100, 90, 80, 0.015) 4px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent,
-      transparent 2px,
-      rgba(100, 90, 80, 0.01) 2px,
-      rgba(100, 90, 80, 0.01) 4px
-    );
-  mix-blend-mode: overlay;
+/* ============================================================
+   Vintage popup styling
+   ============================================================ */
+.maplibregl-popup-content {
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
 }
+
+.maplibregl-popup-tip {
+  border-top-color: var(--panel-border) !important;
+}
+
+.maplibregl-popup-close-button {
+  color: var(--parchment-dark) !important;
+  font-size: 18px !important;
+  right: 4px !important;
+  top: 2px !important;
+}
+
+.maplibregl-popup-close-button:hover {
+  color: var(--brass) !important;
+  background: transparent !important;
+}
+
+.vintage-popup {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--parchment);
+  background: var(--panel-bg);
+  padding: 8px 10px;
+  border: 2px solid var(--panel-border);
+  border-radius: 2px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  min-width: 180px;
+}
+
+.vintage-popup.popup-axis {
+  border-color: var(--axis-red);
+  border-left-width: 4px;
+}
+
+.vintage-popup.popup-soviet {
+  border-color: var(--soviet-blue);
+  border-left-width: 4px;
+}
+
+.popup-title {
+  font-family: 'Special Elite', 'Courier New', monospace;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--panel-border);
+  letter-spacing: 0.5px;
+}
+
+.popup-axis .popup-title { color: var(--axis-red-light); }
+.popup-soviet .popup-title { color: var(--soviet-blue-light); }
+
+.popup-row {
+  padding: 1px 0;
+  color: var(--parchment-dark);
+}
+
+.popup-label {
+  display: inline-block;
+  width: 40px;
+  color: var(--ink-faded);
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+.popup-confidence {
+  margin-top: 4px;
+  padding-top: 3px;
+  border-top: 1px dashed var(--panel-border);
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  color: var(--parchment-darker);
+}
+
+.popup-confidence.low { color: #b88030; }
+.popup-confidence.medium { color: var(--brass-dark); }
+.popup-confidence.high { color: #4a8a40; }

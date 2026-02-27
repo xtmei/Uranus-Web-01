@@ -1,36 +1,60 @@
+/* ============================================================
+   Right Panel — Aged leather/wood command board
+   ============================================================ */
+
 .right-panel {
   display: flex;
   flex-direction: column;
   width: 520px;
   min-width: 420px;
   max-width: 600px;
-  background: #0e1218;
-  border-left: 2px solid #1a2030;
+  background: var(--panel-bg);
+  border-left: 3px solid var(--brass-dark);
   height: 100%;
   overflow: hidden;
+  box-shadow: -4px 0 16px rgba(0, 0, 0, 0.4);
 }
 
+/* Brass nameplate header */
 .panel-header {
   display: flex;
   flex-direction: column;
-  padding: 10px 12px 6px;
-  background: #0a0e14;
-  border-bottom: 1px solid #2a3040;
+  padding: 12px 14px 8px;
+  background: linear-gradient(180deg, #342e20, #2a2418);
+  border-bottom: 2px solid var(--brass-dark);
+  position: relative;
+}
+
+/* Brass rivets decoration */
+.panel-header::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d4b060, #8a7030);
+  box-shadow:
+    0 0 2px rgba(0, 0, 0, 0.5),
+    /* right rivet */
+    calc(100% - 18px) 0 0 0 #d4b060,
+    calc(100% - 18px) 0 2px rgba(0, 0, 0, 0.5);
 }
 
 .panel-title {
-  font-family: 'Courier New', monospace;
-  font-size: 14px;
+  font-family: 'Special Elite', 'Courier New', monospace;
+  font-size: 15px;
   font-weight: bold;
-  color: #d4c8a0;
-  letter-spacing: 2px;
+  color: var(--brass);
+  letter-spacing: 3px;
   text-transform: uppercase;
 }
 
 .panel-subtitle {
-  font-family: 'Courier New', monospace;
+  font-family: 'Share Tech Mono', monospace;
   font-size: 10px;
-  color: #506070;
-  letter-spacing: 0.5px;
-  margin-top: 2px;
+  color: var(--ink-faded);
+  letter-spacing: 1px;
+  margin-top: 3px;
 }

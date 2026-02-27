@@ -1,21 +1,22 @@
-// Dark military-style MapLibre map configuration
-// HOI-inspired desaturated palette with province-like control zones
+// Vintage military paper-map style for MapLibre
+// Sepia-toned, aged parchment feel — HOI-like 2.5D war-room aesthetic
 
 import type { StyleSpecification } from 'maplibre-gl';
 
 export const MILITARY_MAP_STYLE: StyleSpecification = {
   version: 8,
-  name: 'Stalingrad Military',
+  name: 'Stalingrad Vintage Military',
   sources: {
-    'osm-tiles': {
+    'carto-light': {
       type: 'raster',
       tiles: [
-        'https://a.tile.openstreetmap.org/{z}/{x}/{y}.png',
-        'https://b.tile.openstreetmap.org/{z}/{x}/{y}.png',
-        'https://c.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        'https://a.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}@2x.png',
+        'https://b.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}@2x.png',
+        'https://c.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}@2x.png',
       ],
       tileSize: 256,
-      attribution: '&copy; OpenStreetMap contributors',
+      attribution:
+        '&copy; <a href="https://carto.com/">CARTO</a>, &copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>',
     },
   },
   layers: [
@@ -23,35 +24,36 @@ export const MILITARY_MAP_STYLE: StyleSpecification = {
       id: 'background',
       type: 'background',
       paint: {
-        'background-color': '#1a1f2a',
+        // Aged parchment base tone
+        'background-color': '#d4c5a0',
       },
     },
     {
-      id: 'osm-base',
+      id: 'base-tiles',
       type: 'raster',
-      source: 'osm-tiles',
+      source: 'carto-light',
       paint: {
-        'raster-saturation': -0.85,
-        'raster-brightness-min': 0.05,
-        'raster-brightness-max': 0.35,
-        'raster-contrast': 0.3,
-        'raster-opacity': 0.9,
+        // Full desaturation → sepia via parchment background blend
+        'raster-saturation': -1.0,
+        'raster-brightness-min': 0.15,
+        'raster-brightness-max': 0.55,
+        'raster-contrast': 0.15,
+        'raster-opacity': 0.6,
       },
     },
   ],
   glyphs: 'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',
 };
 
-// Default view state for the Stalingrad battle area
+// Default view: slight pitch for 2.5D war-table feel
 export const DEFAULT_VIEW_STATE = {
   longitude: 44.51472,
   latitude: 48.70861,
   zoom: 9,
-  pitch: 0,
-  bearing: 0,
+  pitch: 35,
+  bearing: -5,
 };
 
-// Bounding box for the battle area
 export const BATTLE_BBOX = {
   west: 43.8,
   east: 45.2,

@@ -143,19 +143,19 @@ export function generateEmblemSvg(
   const { size = 36, highlighted = false } = options;
   const hash = hashString(emblemSeed);
 
-  // Side colors
+  // Side colors — vintage parchment-compatible palette
   const sideColors = {
     Axis: {
-      bg: highlighted ? '#5a2020' : '#3a1818',
-      border: highlighted ? '#c44' : '#8a3030',
-      text: '#e8d0d0',
-      accent: '#c44',
+      bg: highlighted ? '#5a2020' : '#3a1a1a',
+      border: highlighted ? '#a83030' : '#6a2020',
+      text: '#e8d0c8',
+      accent: '#8a3030',
     },
     Soviet: {
       bg: highlighted ? '#1a2a4a' : '#141e32',
-      border: highlighted ? '#48c' : '#2a4a7a',
+      border: highlighted ? '#3a5a8a' : '#1a3060',
       text: '#d0d8e8',
-      accent: '#48c',
+      accent: '#2a4a7a',
     },
   };
 
