@@ -1,0 +1,36 @@
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  width: 520px;
+  min-width: 420px;
+  max-width: 600px;
+  background: #0e1218;
+  border-left: 2px solid #1a2030;
+  height: 100%;
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px 6px;
+  background: #0a0e14;
+  border-bottom: 1px solid #2a3040;
+}
+
+.panel-title {
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: bold;
+  color: #d4c8a0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.panel-subtitle {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  color: #506070;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
